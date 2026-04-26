@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>리포트</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>리포트</h1>
+    </header>
+
+    <div class="tab-bar">
+      <button class="tab active" data-tab="weekly">주간</button>
+      <button class="tab" data-tab="monthly">월간</button>
+    </div>
+
+    <section class="card">
+      <div id="report-summary" class="report-summary">불러오는 중...</div>
+    </section>
+
+    <section class="card">
+      <h2>배운 점 모음</h2>
+      <ul id="report-learnings"></ul>
+    </section>
+
+    <section class="card">
+      <h2>막힌 점 모음</h2>
+      <ul id="report-blockers"></ul>
+    </section>
+  </div>
+
+  <nav class="gnb">
+    <a href="index.html" class="gnb-item">
+      <span class="gnb-icon">📝</span>일지
+    </a>
+    <a href="calendar.html" class="gnb-item">
+      <span class="gnb-icon">📅</span>캘린더
+    </a>
+    <a href="report.html" class="gnb-item active">
+      <span class="gnb-icon">📊</span>리포트
+    </a>
+  </nav>
+
+  <script src="js/report.js"></script>
+</body>
+</html>

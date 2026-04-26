@@ -1,0 +1,313 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #f4f6f9;
+  color: #333;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 16px 80px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+header h1 { font-size: 1.6rem; flex: 1; }
+
+#today-date { font-size: 0.9rem; color: #666; }
+
+/* GNB 액션바 */
+.gnb {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: #fff;
+  border-top: 1px solid #e8eaf0;
+  display: flex;
+  z-index: 100;
+  box-shadow: 0 -2px 12px rgba(0,0,0,0.06);
+}
+
+.gnb-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  text-decoration: none;
+  color: #aaa;
+  font-size: 0.7rem;
+  transition: color 0.15s;
+}
+
+.gnb-item:hover { color: #4a6cf7; }
+
+.gnb-item.active { color: #4a6cf7; }
+
+.gnb-icon { font-size: 1.2rem; line-height: 1; }
+
+.btn-link {
+  text-decoration: none;
+  color: #4a6cf7;
+  font-size: 0.9rem;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.card h2 { font-size: 1rem; margin-bottom: 12px; color: #444; }
+
+#task-list {
+  list-style: none;
+  padding: 0;
+}
+
+#task-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 0.9rem;
+}
+
+#task-list li:last-child { border-bottom: none; }
+
+#task-list li.placeholder { color: #aaa; font-style: italic; }
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 0.15s;
+}
+
+.task-item:hover { opacity: 0.75; }
+
+.task-check {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #4caf50;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  color: #4caf50;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.task-item.done .task-name { text-decoration: line-through; color: #aaa; }
+.task-item:not(.done) .task-check { border-color: #ccc; color: transparent; }
+
+.task-group-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #888;
+  margin: 12px 0 6px;
+}
+
+.undone-label { color: #e53935; }
+
+.undone-check {
+  border-color: #e53935 !important;
+  color: #e53935 !important;
+}
+
+.undone-item .task-name { color: #e53935; }
+
+form label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #555;
+  margin: 14px 0 6px;
+}
+
+form textarea {
+  width: 100%;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  resize: vertical;
+  font-family: inherit;
+  transition: border 0.2s;
+}
+
+form textarea:focus { outline: none; border-color: #4a6cf7; }
+
+.btn {
+  padding: 8px 16px;
+  border: 1px solid #4a6cf7;
+  border-radius: 8px;
+  background: #fff;
+  color: #4a6cf7;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+
+.btn:hover { background: #eef1ff; }
+
+.btn-primary {
+  background: #4a6cf7;
+  color: #fff;
+  margin-top: 16px;
+}
+
+.btn-primary:hover { background: #3a5ce6; }
+
+#save-status { margin-left: 12px; font-size: 0.85rem; color: #4caf50; }
+
+/* 캘린더 */
+.cal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.cal-day-name {
+  text-align: center;
+  font-size: 0.75rem;
+  color: #999;
+  padding: 4px 0;
+  font-weight: 600;
+}
+
+.cal-day {
+  text-align: center;
+  padding: 8px 4px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.cal-day:hover { background: #eef1ff; }
+
+.cal-day.today {
+  background: #eef1ff;
+  color: #4a6cf7;
+  font-weight: 700;
+}
+
+.cal-day.has-entry {
+  background: #4a6cf7;
+  color: #fff;
+  font-weight: 600;
+}
+
+.cal-day.today.has-entry { background: #3a5ce6; }
+
+.entry-section { margin-bottom: 14px; }
+
+.entry-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #888;
+  margin-bottom: 4px;
+}
+
+.entry-text {
+  font-size: 0.9rem;
+  color: #333;
+  white-space: pre-wrap;
+}
+
+/* 사진 업로드 */
+.upload-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed #c0c8f0;
+  border-radius: 10px;
+  padding: 20px;
+  cursor: pointer;
+  min-height: 100px;
+  transition: border-color 0.2s;
+}
+
+.upload-area:hover { border-color: #4a6cf7; }
+
+#upload-label { font-size: 0.9rem; color: #888; }
+
+#preview {
+  max-width: 100%;
+  max-height: 240px;
+  border-radius: 8px;
+  margin-top: 10px;
+  object-fit: contain;
+}
+
+/* 리포트 */
+.tab-bar { display: flex; gap: 8px; margin-bottom: 16px; }
+
+.tab {
+  padding: 8px 20px;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.tab.active { background: #4a6cf7; color: #fff; border-color: #4a6cf7; }
+
+.report-summary {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.stat { text-align: center; }
+.stat .num { font-size: 2rem; font-weight: 700; color: #4a6cf7; }
+.stat .label { font-size: 0.8rem; color: #888; }
+
+#report-learnings, #report-blockers {
+  list-style: none;
+  padding: 0;
+}
+
+#report-learnings li, #report-blockers li {
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 0.9rem;
+}
+
+#report-learnings li:last-child,
+#report-blockers li:last-child { border-bottom: none; }
+
+.entry-date { font-size: 0.75rem; color: #999; margin-bottom: 2px; }

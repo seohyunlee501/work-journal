@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>캘린더</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>캘린더</h1>
+    </header>
+
+    <section class="card">
+      <div class="cal-nav">
+        <button id="btn-prev" class="btn">◀</button>
+        <span id="cal-title"></span>
+        <button id="btn-next" class="btn">▶</button>
+      </div>
+      <div id="cal-grid" class="cal-grid"></div>
+    </section>
+
+    <section class="card" id="entry-panel" hidden>
+      <div class="card-header">
+        <h2 id="entry-date"></h2>
+        <a id="entry-edit-link" href="#" class="btn-link">수정하기</a>
+      </div>
+
+      <div class="entry-section">
+        <div class="entry-label">완료한 태스크</div>
+        <ul id="entry-tasks"></ul>
+      </div>
+      <div class="entry-section">
+        <div class="entry-label">배운 점</div>
+        <p id="entry-learned" class="entry-text"></p>
+      </div>
+      <div class="entry-section">
+        <div class="entry-label">막힌 점</div>
+        <p id="entry-blocked" class="entry-text"></p>
+      </div>
+      <div class="entry-section">
+        <div class="entry-label">내일 할 일</div>
+        <p id="entry-tomorrow" class="entry-text"></p>
+      </div>
+    </section>
+  </div>
+
+  <nav class="gnb">
+    <a href="index.html" class="gnb-item">
+      <span class="gnb-icon">📝</span>일지
+    </a>
+    <a href="calendar.html" class="gnb-item active">
+      <span class="gnb-icon">📅</span>캘린더
+    </a>
+    <a href="report.html" class="gnb-item">
+      <span class="gnb-icon">📊</span>리포트
+    </a>
+  </nav>
+
+  <script src="js/calendar.js"></script>
+</body>
+</html>

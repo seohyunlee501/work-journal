@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>업무일지</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>업무일지</h1>
+      <span id="today-date"></span>
+    </header>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>오늘의 Asana 태스크</h2>
+        <button id="btn-fetch" class="btn">불러오기</button>
+      </div>
+      <div class="task-group-label">✅ 완료한 일</div>
+      <ul id="task-list"><li class="placeholder">버튼을 눌러 태스크를 불러오세요.</li></ul>
+      <div class="task-group-label undone-label" id="undone-header" hidden>❌ 못한 일 (마감일: 오늘)</div>
+      <ul id="undone-list" hidden></ul>
+    </section>
+
+    <section class="card">
+      <h2>오늘의 기록</h2>
+      <form id="journal-form">
+        <label>배운 점</label>
+        <textarea id="learned" rows="3" placeholder="오늘 새로 배운 것들을 적어보세요."></textarea>
+
+        <label>막힌 점</label>
+        <textarea id="blocked" rows="3" placeholder="해결하지 못한 문제나 어려웠던 점을 적어보세요."></textarea>
+
+        <label>내일 할 일</label>
+        <textarea id="tomorrow" rows="3" placeholder="내일 우선적으로 처리할 항목을 적어보세요."></textarea>
+
+        <button type="submit" class="btn btn-primary">저장</button>
+        <span id="save-status"></span>
+      </form>
+    </section>
+  </div>
+
+  <nav class="gnb">
+    <a href="index.html" class="gnb-item active">
+      <span class="gnb-icon">📝</span>일지
+    </a>
+    <a href="calendar.html" class="gnb-item">
+      <span class="gnb-icon">📅</span>캘린더
+    </a>
+    <a href="report.html" class="gnb-item">
+      <span class="gnb-icon">📊</span>리포트
+    </a>
+  </nav>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
